@@ -22,6 +22,9 @@ def main() -> int:
     if not line or len(line) > 200:
         print(f"prediction invalid: {len(line)} chars", file=sys.stderr)
         return 1
+    if "\n" in line or "\r" in line:
+        print("prediction must be a single line", file=sys.stderr)
+        return 1
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(line + "\n")
     print(line)
